@@ -235,4 +235,4 @@ Berdasarkan pengujian yang telah dilakukan, Docker image berhasil dibangun, cont
 ---
 
 **Galeri Buku - Ujian Akhir Praktikum Cloud Computing**  
-Universitas Lampung
+Universitas Lampung - 2026/2027
