@@ -1,0 +1,9 @@
+services:
+  web-kelompok:
+    build:
+      context: ./web-kelompok
+      dockerfile: Dockerfile
+    container_name: galeri-buku
+    ports:
+      - "8090:80"
+    restart: unless-stopped

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Galeri Buku merupakan website katalog buku digital untuk menjelajahi berbagai koleksi buku berdasarkan kategori.">
+    <meta name="theme-color" content="#244b38">
+
+    <title>Galeri Buku | Katalog Buku Digital</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23244b38'/%3E%3Cpath d='M18 25 Q35 17 49 26 V78 Q34 69 18 78 Z' fill='%23ffffff'/%3E%3Cpath d='M82 25 Q65 17 51 26 V78 Q66 69 82 78 Z' fill='%23ffffff'/%3E%3Cpath d='M50 26 V79' stroke='%23d69b52' stroke-width='4'/%3E%3C/svg%3E">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="#beranda" class="logo" aria-label="Galeri Buku - Beranda">
+                Galeri<span>Buku.</span>
+            </a>
+
+            <nav aria-label="Navigasi utama">
+                <a href="#beranda">Beranda</a>
+                <a href="#koleksi">Koleksi</a>
+                <a href="#kategori">Kategori</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="beranda">
+
+        <div class="container hero-content">
+
+            <div class="hero-text">
+
+                <p class="subtitle">
+                    SELAMAT DATANG DI GALERI BUKU
+                </p>
+
+                <h1>
+                    Temukan Dunia Baru Melalui
+                    <span>Buku.</span>
+                </h1>
+
+                <p>
+                    Jelajahi berbagai koleksi buku menarik dan
+                    temukan bacaan yang sesuai dengan minatmu.
+                </p>
+
+                <a href="#koleksi" class="btn-primary">
+                    Jelajahi Koleksi
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000"
+                    alt="Rak koleksi buku di perpustakaan"
+                    fetchpriority="high"
+                >
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTIK KOLEKSI -->
+    <section class="statistics container" aria-label="Statistik koleksi">
+
+        <div class="stat-card">
+            <h2 id="total-buku">0</h2>
+            <p>Total Koleksi Buku</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="total-kategori">0</h2>
+            <p>Kategori Buku</p>
+        </div>
+
+    </section>
+
+
+    <!-- KATALOG BUKU -->
+    <main class="container collection" id="koleksi">
+
+        <div class="section-heading">
+
+            <p class="subtitle">
+                JELAJAHI KOLEKSI
+            </p>
+
+            <h2>Koleksi Buku</h2>
+
+        </div>
+
+
+        <!-- PENCARIAN DAN FILTER -->
+        <div class="filter-area" id="kategori">
+
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Cari judul atau penulis buku..."
+                aria-label="Cari buku berdasarkan judul, penulis, kategori, atau penerbit"
+                autocomplete="off"
+            >
+
+            <select
+                id="category-filter"
+                aria-label="Filter kategori buku"
+            >
+                <option value="Semua">Semua Kategori</option>
+            </select>
+
+        </div>
+
+
+        <!-- DAFTAR BUKU -->
+        <div class="book-grid" id="book-list" aria-live="polite">
+            <!-- Data buku ditampilkan melalui JavaScript -->
+        </div>
+
+
+        <!-- PESAN JIKA BUKU TIDAK DITEMUKAN -->
+        <p
+            id="empty-message"
+            class="empty-message"
+            role="status"
+            hidden
+        >
+            Buku yang kamu cari tidak ditemukan.
+            Coba kata kunci atau kategori lain.
+        </p>
+
+    </main>
+
+
+    <!-- MODAL DETAIL BUKU -->
+    <div
+        class="book-modal"
+        id="book-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden="true"
+        aria-labelledby="modal-title"
+        aria-describedby="modal-description"
+    >
+
+        <div class="modal-content">
+
+            <button
+                class="modal-close"
+                id="modal-close"
+                type="button"
+                aria-label="Tutup detail buku"
+            >
+                &times;
+            </button>
+
+            <div
+                class="modal-body"
+                id="modal-body"
+            >
+                <!-- Informasi buku ditampilkan melalui JavaScript -->
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <h3>GaleriBuku.</h3>
+
+            <p>
+                Temukan inspirasi dan pengetahuan melalui buku.
+            </p>
+
+            <p class="copyright">
+                &copy; 2026 Galeri Buku. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js" defer></script>
+
+</body>
+</html>
