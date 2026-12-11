@@ -220,7 +220,7 @@ Berdasarkan pengujian yang telah dilakukan, Docker image berhasil dibangun, cont
 ## 9. Identitas Kelompok
 
 **Mata Kuliah:** Cloud Computing  
-**Program Studi:** Ilmu Komputer / Sistem Informasi  
+**Program Studi:** Ilmu Komputer 
 **Universitas:** Universitas Lampung  
 **Nama Project:** Galeri Buku
 
@@ -229,7 +229,7 @@ Berdasarkan pengujian yang telah dilakukan, Docker image berhasil dibangun, cont
 1. Nama: [Karina Aini] - NPM: [2417051063]
 2. Nama: [Yulia Nuritnasari] - NPM: [2457051008]
 3. Nama: [Andhika Akbar Pratama] - NPM: [2417051056]
-4. Nama: [Raffa Hidayatullah] - NPM: [2457051014]
+4. Nama: [M. Raffa Hidayatullah] - NPM: [2457051012]
 5. Nama: [Yusuf Alif Bahari] - NPM: [2417051043]
 
 ---
