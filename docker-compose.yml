@@ -3,7 +3,7 @@ services:
     build:
       context: ./web-kelompok
       dockerfile: Dockerfile
-    container_name: galeri-buku
+    container_name: galeri-buku-final
     ports:
-      - "8090:80"
+      - "8091:80"
     restart: unless-stopped

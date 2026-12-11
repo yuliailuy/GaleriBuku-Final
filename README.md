@@ -3,7 +3,7 @@
 **Sistem Informasi Galeri Buku Berbasis Web**
 
 Project Ujian Akhir Praktikum (UAP) Cloud Computing  
-Program Studi Ilmu Komputer / Sistem Informasi  
+Program Studi Ilmu Komputer  
 Universitas Lampung
 
 ---
@@ -47,23 +47,27 @@ Project ini menggunakan beberapa teknologi berikut:
 Berikut struktur direktori project Galeri Buku:
 
 ```text
-GaleriBuku/
-│
-├── web-kelompok/
-│   ├── Dockerfile
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
-├── docker-compose.yml
-├── .gitignore
-├── .gitattributes
-├── LICENSE
-└── README.md
+GaleriBuku-Final/
+|
+|-- .vscode/
+|   |-- launch.json
+|
+|-- web-kelompok/
+|   |-- Dockerfile
+|   |-- index.html
+|   |-- style.css
+|   |-- script.js
+|
+|-- docker-compose.yml
+|-- .gitignore
+|-- .gitattributes
+|-- LICENSE
+|-- README.md
 ```
 
 Keterangan:
 
+- `.vscode/` merupakan direktori konfigurasi editor Visual Studio Code.
 - `web-kelompok/` merupakan direktori yang berisi source code aplikasi.
 - `Dockerfile` berisi instruksi untuk membangun Docker image.
 - `index.html` merupakan file utama halaman website.
@@ -72,6 +76,7 @@ Keterangan:
 - `docker-compose.yml` berisi konfigurasi untuk membangun dan menjalankan container.
 - `.gitignore` menentukan file yang tidak perlu disertakan dalam repository Git.
 - `.gitattributes` mengatur atribut file pada Git.
+- `LICENSE` berisi informasi lisensi project.
 - `README.md` berisi dokumentasi project.
 
 ## 5. Konfigurasi Docker
@@ -111,9 +116,9 @@ services:
     build:
       context: ./web-kelompok
       dockerfile: Dockerfile
-    container_name: galeri-buku
+    container_name: galeri-buku-final
     ports:
-      - "8090:80"
+      - "8091:80"
     restart: unless-stopped
 ```
 
@@ -123,8 +128,8 @@ Penjelasan:
 2. `web-kelompok` merupakan nama layanan aplikasi.
 3. `build` menentukan lokasi direktori yang digunakan untuk membangun Docker image.
 4. `dockerfile` menentukan file Dockerfile yang digunakan.
-5. `container_name` memberikan nama container, yaitu `galeri-buku`.
-6. `ports` menghubungkan port `8090` pada komputer dengan port `80` pada container.
+5. `container_name` memberikan nama container, yaitu `galeri-buku-final`.
+6. `ports` menghubungkan port `8091` pada komputer dengan port `80` pada container.
 7. `restart: unless-stopped` membuat container otomatis dijalankan kembali ketika diperlukan, kecuali jika dihentikan secara manual.
 
 ## 6. Persiapan Menjalankan Aplikasi
@@ -144,16 +149,14 @@ Pastikan Docker Desktop sudah berjalan sebelum menjalankan perintah Docker.
 Clone repository project menggunakan perintah:
 
 ```bash
-git clone URL_REPOSITORY
+git clone https://github.com/yuliailuy/GaleriBuku-Final.git
 ```
 
 Masuk ke direktori project:
 
 ```bash
-cd GaleriBuku
+cd GaleriBuku-Final
 ```
-
-Ganti `URL_REPOSITORY` dengan alamat repository GitHub project.
 
 ### 7.2 Memvalidasi Konfigurasi Docker Compose
 
@@ -183,13 +186,13 @@ Untuk melihat status container yang sedang berjalan, gunakan:
 docker compose ps
 ```
 
-Container aplikasi akan ditampilkan dengan nama `galeri-buku` dan status `Up` apabila berhasil berjalan.
+Container aplikasi akan ditampilkan dengan nama `galeri-buku-final` dan status `Up` apabila berhasil berjalan.
 
 ### 7.5 Mengakses Aplikasi
 
 Setelah container berhasil dijalankan, buka browser dan akses alamat berikut:
 
-**http://localhost:8090**
+**http://localhost:8091**
 
 Website Galeri Buku dapat digunakan melalui browser selama container berjalan.
 
@@ -212,25 +215,25 @@ Tahapan pengujian meliputi:
 1. Memvalidasi konfigurasi Docker Compose menggunakan `docker compose config`.
 2. Membangun Docker image menggunakan `docker compose up -d --build`.
 3. Memeriksa status container menggunakan `docker compose ps`.
-4. Mengakses aplikasi melalui browser menggunakan alamat `http://localhost:8090`.
+4. Mengakses aplikasi melalui browser menggunakan alamat `http://localhost:8091`.
 5. Memastikan halaman website dan fitur aplikasi dapat digunakan.
 
-Berdasarkan pengujian yang telah dilakukan, Docker image berhasil dibangun, container berhasil dijalankan, dan website Galeri Buku dapat diakses melalui browser.
+Berdasarkan pengujian yang telah dilakukan, Docker image berhasil dibangun, container berhasil dijalankan dengan status `Up`, dan website Galeri Buku berhasil diakses melalui browser menggunakan alamat `http://localhost:8091`.
 
 ## 9. Identitas Kelompok
 
 **Mata Kuliah:** Cloud Computing  
-**Program Studi:** Ilmu Komputer 
+**Program Studi:** Ilmu Komputer  
 **Universitas:** Universitas Lampung  
 **Nama Project:** Galeri Buku
 
 **Anggota Kelompok:**
 
-1. Nama: [Karina Aini] - NPM: [2417051063]
-2. Nama: [Yulia Nuritnasari] - NPM: [2457051008]
-3. Nama: [Andhika Akbar Pratama] - NPM: [2417051056]
-4. Nama: [M. Raffa Hidayatullah] - NPM: [2457051012]
-5. Nama: [Yusuf Alif Bahari] - NPM: [2417051043]
+1. Nama: Karina Aini - NPM: 2417051063
+2. Nama: Yulia Nuritnasari - NPM: 2457051008
+3. Nama: Andhika Akbar Pratama - NPM: 2417051056
+4. Nama: M. Raffa Hidayatullah - NPM: 2457051012
+5. Nama: Yusuf Alif Bahari - NPM: 2417051043
 
 ---
 
