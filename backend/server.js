@@ -16,8 +16,11 @@ const db = mysql.createPool({
     password: process.env.DB_PASSWORD || "",
     database: process.env.DB_NAME || "galeri_buku",
     waitForConnections: true,
-    connectionLimit: 10
+    connectionLimit: 10,
+    ssl: undefined,
+    allowPublicKeyRetrieval: true
 });
+
 
 // Halaman utama API
 app.get("/", (req, res) => {
