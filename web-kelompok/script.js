@@ -4,96 +4,8 @@
 ========================================== */
 
 /* 1. DATA KOLEKSI BUKU */
-const books = [
-    {
-        id: 1,
-        title: "Laskar Pelangi",
-        author: "Andrea Hirata",
-        category: "Novel",
-        year: 2005,
-        publisher: "Bentang Pustaka",
-        isbn: "9789793062792",
-        description: "Kisah inspiratif sepuluh anak dari Belitung yang berjuang mendapatkan pendidikan dan meraih impian mereka.",
-        image: "https://covers.openlibrary.org/b/isbn/9789793062792-L.jpg"
-    },
-    {
-        id: 2,
-        title: "Bumi Manusia",
-        author: "Pramoedya Ananta Toer",
-        category: "Novel",
-        year: 1980,
-        publisher: "Hasta Mitra",
-        isbn: "9789798659126",
-        description: "Novel yang mengisahkan Minke, seorang pemuda pribumi pada masa kolonial, serta perjuangannya menghadapi ketidakadilan dan perubahan sosial.",
-        image: "https://books.google.com/books/content?id=lxoTAAAAMAAJ&img=1&printsec=frontcover&zoom=1"
-    },
-    {
-        id: 3,
-        title: "Atomic Habits",
-        author: "James Clear",
-        category: "Pengembangan Diri",
-        year: 2018,
-        publisher: "Avery",
-        isbn: "9780735211292",
-        description: "Buku tentang bagaimana perubahan kecil dan kebiasaan sederhana dapat menghasilkan perubahan besar dalam kehidupan.",
-        image: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg"
-    },
-    {
-        id: 4,
-        title: "Filosofi Teras",
-        author: "Henry Manampiring",
-        category: "Filsafat",
-        year: 2018,
-        publisher: "Penerbit Buku Kompas",
-        isbn: "9786233469319",
-        description: "Pengantar filsafat Stoisisme yang membahas cara mengelola emosi negatif dan membangun ketangguhan mental dalam menghadapi kehidupan.",
-        image: "https://image.gramedia.net/rs%3Afit%3A0%3A0/f%3Awebp/plain/https%3A/cdn.gramedia.com/uploads/picture_meta/2023/11/27/kjf6cgigkomf6sy9o5qauu.jpg"
-    },
-    {
-        id: 5,
-        title: "Rich Dad Poor Dad",
-        author: "Robert T. Kiyosaki",
-        category: "Bisnis",
-        year: 1997,
-        publisher: "Warner Books",
-        isbn: "9781612680194",
-        description: "Buku yang membahas pemahaman dasar mengenai keuangan, aset, kewajiban, dan pola pikir dalam mengelola uang.",
-        image: "https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg"
-    },
-    {
-        id: 6,
-        title: "Pemrograman Python Komplet",
-        author: "Jubilee Enterprise",
-        category: "Teknologi",
-        year: 2024,
-        publisher: "Elex Media Komputindo",
-        isbn: "9786230060137",
-        description: "Panduan mempelajari Python dari dasar hingga tingkat lanjut, meliputi variabel, struktur data, fungsi, pemrograman berorientasi objek, regular expression, dan Flask.",
-        image: "https://img.elexmedia.id/images/books/204/kzfuf5b9ha_1766473763.png"
-    },
-    {
-        id: 7,
-        title: "Think Again",
-        author: "Adam Grant",
-        category: "Pengembangan Diri",
-        year: 2021,
-        publisher: "Viking",
-        isbn: "9781984878106",
-        description: "Buku yang mengajak pembaca untuk mempertanyakan kembali asumsi, terbuka terhadap sudut pandang baru, dan mengembangkan kemampuan berpikir ulang.",
-        image: "https://covers.openlibrary.org/b/isbn/9781984878106-L.jpg"
-    },
-    {
-        id: 8,
-        title: "Sebuah Seni untuk Bersikap Bodo Amat",
-        author: "Mark Manson",
-        category: "Pengembangan Diri",
-        year: 2016,
-        publisher: "HarperOne",
-        isbn: "9780062457714",
-        description: "Buku yang membahas pentingnya menentukan prioritas dan memilih hal-hal yang benar-benar berarti dalam kehidupan.",
-        image: "https://covers.openlibrary.org/b/isbn/9780062457714-L.jpg"
-    }
-];
+/* 1. DATA KOLEKSI BUKU */
+let books = [];
 
 
 /* 2. MENGAMBIL ELEMEN HTML */
@@ -505,22 +417,46 @@ bookList.addEventListener("click", (event) => {
 });
 
 
-/* 14. INISIALISASI APLIKASI */
-function initializeApp() {
-    displayStatistics();
 
-    displayCategories();
+/* 14. MENGAMBIL DATA BUKU DARI DATABASE MELALUI API */
+async function initializeApp() {
+    try {
+        const response = await fetch("/api/books");
 
-    displayBooks(books);
+        if (!response.ok) {
+            throw new Error("Gagal mengambil data buku dari server.");
+        }
 
-    console.log("Galeri Buku berhasil dijalankan.");
+        books = await response.json();
 
-    console.log("Total koleksi:", books.length);
+        // Memperbarui statistik
+        displayStatistics();
 
-    console.log(
-        "Total kategori:",
-        new Set(books.map((book) => book.category)).size
-    );
+        // Memperbarui pilihan kategori
+        displayCategories();
+
+        // Menampilkan seluruh buku
+        displayBooks(books);
+
+        console.log("Galeri Buku berhasil dijalankan.");
+        console.log("Total koleksi:", books.length);
+
+        console.log(
+            "Total kategori:",
+            new Set(books.map((book) => book.category)).size
+        );
+
+    } catch (error) {
+        console.error("Gagal memuat data buku:", error);
+
+        bookList.replaceChildren();
+        emptyMessage.textContent =
+            "Data buku gagal dimuat. Silakan coba beberapa saat lagi.";
+        emptyMessage.hidden = false;
+
+        totalBuku.textContent = "0";
+        totalKategori.textContent = "0";
+    }
 }
 
 initializeApp();

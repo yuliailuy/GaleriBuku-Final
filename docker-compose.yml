@@ -1,4 +1,5 @@
 services:
+  # FRONTEND - NGINX
   web-kelompok:
     build:
       context: ./web-kelompok
@@ -6,4 +7,50 @@ services:
     container_name: galeri-buku-final
     ports:
       - "8091:80"
+    depends_on:
+      - backend
     restart: unless-stopped
+
+  # BACKEND - NODE.JS + EXPRESS
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: galeri-buku-backend
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: galeri_user
+      DB_PASSWORD: galeri_password
+      DB_NAME: galeri_buku
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "3000"
+    restart: unless-stopped
+
+  # DATABASE - MYSQL
+  db:
+    image: mysql:8.4
+    container_name: galeri-buku-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: galeri_buku
+      MYSQL_USER: galeri_user
+      MYSQL_PASSWORD: galeri_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
