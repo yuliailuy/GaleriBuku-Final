@@ -17,7 +17,7 @@ const db = mysql.createPool({
     database: process.env.DB_NAME || "galeri_buku",
     waitForConnections: true,
     connectionLimit: 10,
-    ssl: undefined,
+    // ssl: undefined,
     allowPublicKeyRetrieval: true
 });
 
